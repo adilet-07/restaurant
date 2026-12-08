@@ -267,7 +267,8 @@ html { scroll-padding-top: 90px; }
 	display: flex; gap: var(--gap); width: max-content; margin: 0; padding: 0 0 0 var(--gap); list-style: none;
 	animation: popular-run calc(var(--n, 5) * 4.5s) linear infinite;
 }
-.popular__viewport:hover .popular__list, .popular__viewport:focus-within .popular__list { animation-play-state: paused; }
+/* Лента останавливается, пока пиццу нажимают (и при переходе по Tab с клавиатуры), а не от наведения мыши. */
+.popular__viewport.is-held .popular__list, .popular__viewport:has(:focus-visible) .popular__list { animation-play-state: paused; }
 @keyframes popular-run { to { transform: translateX(-50%); } }
 .popular__item { position: relative; flex: none; width: 218px; }
 .popular__link {

@@ -107,6 +107,14 @@
 		play();
 	}
 
+	/* ---------- Карусель «Популярные пиццы»: стоит, пока пиццу держат нажатой ---------- */
+	$$( '.popular__viewport' ).forEach( function ( v ) {
+		var hold = function () { v.classList.add( 'is-held' ); };
+		var free = function () { v.classList.remove( 'is-held' ); };
+		v.addEventListener( 'pointerdown', hold );
+		[ 'pointerup', 'pointercancel', 'pointerleave' ].forEach( function ( ev ) { v.addEventListener( ev, free ); } );
+	} );
+
 	/* ---------- Размер пиццы ---------- */
 	document.addEventListener( 'click', function ( e ) {
 		var btn = e.target.closest( '[data-size]' );
