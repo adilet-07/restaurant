@@ -367,8 +367,10 @@ html { scroll-padding-top: 90px; }
 	display: flex; align-items: center; justify-content: center;
 	height: clamp(560px, 49.7vw, 760px); overflow: hidden; isolation: isolate;
 }
-.promo__bg {
+.promo__bg { /* фон баннера тоже растворяется сверху и снизу — без полос на стыке */
 	position: absolute; inset: 0; z-index: -2;
+	-webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 140px, #000 calc(100% - 160px), transparent 100%);
+	mask-image: linear-gradient(to bottom, transparent 0, #000 140px, #000 calc(100% - 160px), transparent 100%);
 	background:
 		radial-gradient(ellipse 60% 55% at 55% 45%, rgba(66, 78, 98, .5), transparent 70%),
 		radial-gradient(ellipse at 50% 50%, #2c3443 0%, #242b38 45%, #1e2430 100%);
@@ -456,12 +458,16 @@ html { scroll-padding-top: 90px; }
 @keyframes promo-drift { from { transform: translate(-20px, 0) scale(1); } to { transform: translate(30px, -18px) scale(1.08); } }
 @keyframes promo-shine { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
 @keyframes promo-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(242, 98, 46, .55); } 60% { box-shadow: 0 0 0 16px rgba(242, 98, 46, 0); } }
-.footer {
-	display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px;
-	min-height: 38px; padding: 10px 20px; background: var(--line);
+.footer { /* подвал — того же синего цвета, отделён только мягкой линией */
+	position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px;
+	min-height: 38px; padding: 22px 20px 26px; background: transparent;
 	font: 400 13px/18px var(--sans); color: #d4d7db;
 }
 .footer a { text-decoration: none; }
+.footer::before {
+	content: ""; position: absolute; top: 0; left: 50%; width: min(1098px, 90%); height: 1px; transform: translateX(-50%);
+	background: linear-gradient(to right, transparent, rgba(255, 255, 255, .14), transparent);
+}
 .empty-note { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; padding: 0 20px; color: var(--muted); text-align: center; }
 
 /* ---------- Появление при прокрутке ---------- */
