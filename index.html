@@ -23,7 +23,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 </style>
 
 <link rel='stylesheet' id='pizza-fonts-css' href='https://fonts.googleapis.com/css2?family=Pacifico&#038;family=Playfair+Display:ital,wght@1,700&#038;family=Roboto:wght@400;500;700;900&#038;display=swap' media='all' />
-<link rel='stylesheet' id='pizza-main-css' href='wp-content/themes/pizza-classic/assets/css/main.css?ver=1.9.4' media='all' />
+<link rel='stylesheet' id='pizza-main-css' href='wp-content/themes/pizza-classic/assets/css/main.css?ver=1.9.6' media='all' />
 </head>
 <body class="home blog wp-theme-pizza-classic">
 <a class="skip-link" href="#menu">К меню</a>
@@ -38,9 +38,9 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 	<button class="nav__search icon-btn" type="button" aria-label="Поиск по меню" data-open="search">
 		<img src="wp-content/themes/pizza-classic/assets/img/ic-search.svg" width="24" height="25" alt="">
 	</button>
-	<a class="nav__user icon-btn" href="#" aria-label="Вход для администратора">
+	<button class="nav__user icon-btn" type="button" aria-label="Вход и регистрация" aria-haspopup="dialog" data-open="account">
 		<img src="wp-content/themes/pizza-classic/assets/img/ic-user.png" width="30" height="30" alt="">
-	</a>
+	</button>
 	<button class="nav__cart icon-btn" type="button" aria-label="Корзина" data-open="cart">
 		<img src="wp-content/themes/pizza-classic/assets/img/ic-cart.png" width="40" height="40" alt="">
 		<span class="nav__count" data-cart-count aria-live="polite">0</span>
@@ -79,6 +79,36 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 			</span>		</li>
 	</ul>
 	</nav>
+</div>
+
+<div class="account" id="account" hidden>
+	<div class="account__backdrop" data-close></div>
+	<div class="account__panel" role="dialog" aria-modal="true" aria-labelledby="account-title">
+		<button type="button" class="account__close" aria-label="Закрыть" data-close>×</button>
+		<h2 class="account__title" id="account-title">Личный кабинет</h2>
+		<div class="account__tabs" role="tablist">
+			<button type="button" class="account__tab is-active" role="tab" aria-selected="true" data-account-tab="login">Вход</button>
+			<button type="button" class="account__tab" role="tab" aria-selected="false" data-account-tab="register">Регистрация</button>
+		</div>
+		<form class="account__form" data-account-form="login" novalidate>
+			<label class="order__field"><span>Телефон</span>
+				<input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+996 ___ ___ ___" required></label>
+			<label class="order__field"><span>Пароль</span>
+				<input name="password" type="password" autocomplete="current-password" required minlength="6"></label>
+			<button class="btn btn--orange account__submit" type="submit">Войти</button>
+		</form>
+		<form class="account__form" data-account-form="register" novalidate hidden>
+			<label class="order__field"><span>Имя</span>
+				<input name="name" type="text" autocomplete="name" required minlength="2" maxlength="60"></label>
+			<label class="order__field"><span>Телефон</span>
+				<input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+996 ___ ___ ___" required></label>
+			<label class="order__field"><span>Пароль</span>
+				<input name="password" type="password" autocomplete="new-password" required minlength="6"></label>
+			<button class="btn btn--orange account__submit" type="submit">Зарегистрироваться</button>
+		</form>
+		<p class="account__message" data-account-message aria-live="polite"></p>
+		<a class="account__admin" href="#" data-account-admin>Вход для администратора</a>
+	</div>
 </div>
 
 <div class="search" id="search" hidden>
@@ -621,6 +651,6 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 var PIZZA = {"api": "", "nonce": "", "token": "", "currency": "сом", "demo": true};
 //# sourceURL=pizza-main-js-extra
 </script>
-<script data-wp-strategy="defer" defer id="pizza-main-js" src="wp-content/themes/pizza-classic/assets/js/main.js?ver=1.9.4"></script>
+<script data-wp-strategy="defer" defer id="pizza-main-js" src="wp-content/themes/pizza-classic/assets/js/main.js?ver=1.9.6"></script>
 </body>
 </html>

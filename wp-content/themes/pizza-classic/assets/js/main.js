@@ -46,6 +46,7 @@
 			el.classList.add( 'is-open' );
 			var focusable = $( 'input:not([type=hidden]):not([tabindex="-1"]), button, a[href]', el.lastElementChild );
 			if ( 'search' === id ) { focusable = $( '[data-search-input]', el ); }
+			if ( 'account' === id ) { focusable = $( '[data-account-form]:not([hidden]) input', el ); }
 			if ( focusable ) { focusable.focus( { preventScroll: true } ); }
 		} );
 		if ( 'cart' === id ) { renderCart(); }
@@ -56,7 +57,7 @@
 		$$( '[data-open="' + el.id + '"]' ).forEach( function ( b ) { b.setAttribute( 'aria-expanded', 'false' ); } );
 		setTimeout( function () {
 			el.hidden = true;
-			if ( ! $( '.drawer.is-open, .search.is-open, .cart.is-open' ) ) { document.body.classList.remove( 'is-locked' ); }
+			if ( ! $( '.drawer.is-open, .search.is-open, .cart.is-open, .account.is-open' ) ) { document.body.classList.remove( 'is-locked' ); }
 		}, 320 );
 		if ( lastFocus && lastFocus.focus ) { lastFocus.focus( { preventScroll: true } ); }
 	}
@@ -64,11 +65,56 @@
 		var opener = e.target.closest( '[data-open]' );
 		if ( opener ) { e.preventDefault(); openPanel( opener.getAttribute( 'data-open' ) ); return; }
 		var closer = e.target.closest( '[data-close]' );
-		if ( closer ) { closePanel( closer.closest( '.drawer, .search, .cart' ) ); }
+		if ( closer ) { closePanel( closer.closest( '.drawer, .search, .cart, .account' ) ); }
 	} );
 	document.addEventListener( 'keydown', function ( e ) {
-		if ( 'Escape' === e.key ) { closePanel( $( '.drawer.is-open, .search.is-open, .cart.is-open' ) ); }
+		if ( 'Escape' === e.key ) { closePanel( $( '.drawer.is-open, .search.is-open, .cart.is-open, .account.is-open' ) ); }
 	} );
+
+	/* ---------- Вход и регистрация (демо: данные никуда не отправляются и не сохраняются) ---------- */
+	var account = $( '#account' );
+	if ( account ) {
+		var accMsg = $( '[data-account-message]', account );
+		var adminLink = $( '[data-account-admin]', account );
+		if ( cfg.demo && adminLink ) { adminLink.hidden = true; }
+		$$( '[data-account-tab]', account ).forEach( function ( tab ) {
+			tab.addEventListener( 'click', function () {
+				var name = tab.getAttribute( 'data-account-tab' );
+				$$( '[data-account-tab]', account ).forEach( function ( t ) {
+					var on = t === tab;
+					t.classList.toggle( 'is-active', on );
+					t.setAttribute( 'aria-selected', on ? 'true' : 'false' );
+				} );
+				$$( '[data-account-form]', account ).forEach( function ( f ) { f.hidden = f.getAttribute( 'data-account-form' ) !== name; } );
+				accMsg.textContent = '';
+				accMsg.classList.remove( 'is-ok' );
+				var first = $( '[data-account-form="' + name + '"] input', account );
+				if ( first ) { first.focus( { preventScroll: true } ); }
+			} );
+		} );
+		$$( '[data-account-form]', account ).forEach( function ( form ) {
+			form.addEventListener( 'submit', function ( e ) {
+				e.preventDefault();
+				var bad = null;
+				$$( 'input', form ).forEach( function ( inp ) {
+					var v = inp.value.trim(), ok = v.length > 0;
+					if ( ok && 'tel' === inp.type ) { ok = v.replace( /\D/g, '' ).length >= 9; }
+					if ( ok && inp.minLength > 0 ) { ok = v.length >= inp.minLength; }
+					inp.closest( '.order__field' ).classList.toggle( 'has-error', ! ok );
+					if ( ! ok && ! bad ) { bad = inp; }
+				} );
+				accMsg.classList.remove( 'is-ok' );
+				if ( bad ) {
+					accMsg.textContent = 'password' === bad.name ? 'Пароль — не меньше 6 символов.' : ( 'tel' === bad.type ? 'Введите номер телефона полностью.' : 'Заполните все поля.' );
+					bad.focus();
+					return;
+				}
+				$$( 'input[type=password]', form ).forEach( function ( inp ) { inp.value = ''; } );
+				accMsg.classList.add( 'is-ok' );
+				accMsg.textContent = 'Это демо-версия сайта: личный кабинет появится на рабочем сайте. Данные никуда не отправлены.';
+			} );
+		} );
+	}
 
 	/* ---------- Слайдер первого экрана ---------- */
 	var slider = $( '[data-slider]' );
